@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Timetable{% endblock %}
+{% block content %}
+<h1>My Teaching Timetable</h1>
+{% if rows %}<table><tr><th>Day</th><th>Subject</th><th>Semester</th><th>Time</th></tr>
+{% for r in rows %}<tr><td>{{ r['day'] }}</td><td>{{ r['subject'] }}</td><td>{{ r['semester'] }}</td><td>{{ r['start_time'] }} – {{ r['end_time'] }}</td></tr>{% endfor %}
+</table>{% else %}<div class="empty">No timetable entries.</div>{% endif %}
+{% endblock %}

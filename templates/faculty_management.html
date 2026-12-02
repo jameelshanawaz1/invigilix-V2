@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Faculty Management{% endblock %}
+{% block content %}
+<h1>Faculty Management</h1>
+<form class="form-card grid two" method="post">
+<div><label>Name</label><input name="name" required></div>
+<div><label>Username</label><input name="username" required></div>
+<div><label>Password</label><input name="password" required></div>
+<div><label>Department</label><input name="department" required></div>
+<div><label>Email</label><input name="email"></div>
+<div><label>Phone</label><input name="phone"></div>
+<button class="btn primary">Add Faculty</button>
+</form>
+<table><tr><th>Name</th><th>Username</th><th>Department</th><th>Email</th><th>Action</th></tr>
+{% for f in faculty %}<tr><td>{{ f['name'] }}</td><td>{{ f['username'] }}</td><td>{{ f['department'] }}</td><td>{{ f['email'] }}</td><td><form method="post" action="{{ url_for('delete_faculty', fid=f['id']) }}" onsubmit="return confirm('Delete this faculty?')"><button class="btn danger small">Delete</button></form></td></tr>{% endfor %}
+</table>
+{% endblock %}

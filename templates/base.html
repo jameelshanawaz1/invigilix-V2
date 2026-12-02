@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}INVIGILIX{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">I</span> INVIGILIX</div>
+  <nav>
+    {% if session.get('role') == 'admin' %}
+      <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('faculty_management') }}">Faculty</a>
+      <a href="{{ url_for('examination_management') }}">Exams</a>
+      <a href="{{ url_for('hall_management') }}">Halls</a>
+      <a href="{{ url_for('timetable_management') }}">Timetable</a>
+      <a href="{{ url_for('duty_allocation') }}">Duties</a>
+      <a href="{{ url_for('admin_availability') }}">No-Duty</a>
+      <a href="{{ url_for('conflicts') }}">Conflicts</a>
+      <a href="{{ url_for('reports') }}">Reports</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    {% elif session.get('role') == 'faculty' %}
+      <a href="{{ url_for('faculty_dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('faculty_no_duty') }}">No-Duty Faculty</a>
+      <a href="{{ url_for('faculty_timetable') }}">Timetable</a>
+      <a href="{{ url_for('faculty_history') }}">History</a>
+      <a href="{{ url_for('faculty_profile') }}">Profile</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('login') }}">Login</a>
+    {% endif %}
+  </nav>
+</header>
+<main class="container">
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+{% block content %}{% endblock %}
+</main>
+<footer>INVIGILIX • Centralized Faculty Allocation System</footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Faculty Without Duty{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Faculty Without Duty</h1><p class="muted">Check who has no duty for a selected examination.</p></div></div>
+<form class="filter" method="get">
+<label>Examination</label>
+<select name="exam_id" required>
+<option value="">Select examination</option>
+{% for e in exams %}<option value="{{ e['id'] }}" {% if selected==e['id'] %}selected{% endif %}>{{ e['name'] }} – {{ e['subject'] }} – {{ e['exam_date'] }} ({{ e['start_time'] }}–{{ e['end_time'] }})</option>{% endfor %}
+</select>
+<button class="btn primary">Check Availability</button>
+{% if exam %}<a class="btn secondary" href="{{ url_for('faculty_no_duty_pdf', exam_id=exam['id']) }}">Download PDF</a>{% endif %}
+</form>
+{% if exam %}
+<h2>{{ exam['name'] }} – {{ exam['subject'] }}</h2>
+<p><b>{{ exam['exam_date'] }}</b> | {{ exam['start_time'] }} – {{ exam['end_time'] }}</p>
+{% if no_duty %}
+<table><tr><th>#</th><th>Faculty</th><th>Department</th><th>Username</th><th>Status</th></tr>
+{% for f in no_duty %}<tr><td>{{ loop.index }}</td><td>{{ f['name'] }}</td><td>{{ f['department'] }}</td><td>{{ f['username'] }}</td><td><span class="badge ok">NO DUTY</span></td></tr>{% endfor %}
+</table>
+{% else %}<div class="empty">All faculty currently have a duty for this examination.</div>{% endif %}
+{% endif %}
+{% endblock %}

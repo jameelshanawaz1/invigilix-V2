@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Hall Management{% endblock %}
+{% block content %}
+<h1>Hall Management</h1>
+<form class="form-card grid three" method="post">
+<div><label>Hall Name</label><input name="hall_name" required></div>
+<div><label>Building</label><input name="building"></div>
+<div><label>Capacity</label><input type="number" min="1" name="capacity" required></div>
+<button class="btn primary">Add Hall</button>
+</form>
+<table><tr><th>Hall</th><th>Building</th><th>Capacity</th><th>Action</th></tr>
+{% for h in halls %}<tr><td>{{ h['hall_name'] }}</td><td>{{ h['building'] }}</td><td>{{ h['capacity'] }}</td><td><form method="post" action="{{ url_for('delete_hall', hid=h['id']) }}" onsubmit="return confirm('Delete this hall?')"><button class="btn danger small">Delete</button></form></td></tr>{% endfor %}
+</table>
+{% endblock %}

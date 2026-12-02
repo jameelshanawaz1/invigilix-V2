@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Examination Management{% endblock %}
+{% block content %}
+<h1>Examination Management</h1>
+<form class="form-card grid two" method="post">
+<div><label>Exam Name</label><input name="name" required></div>
+<div><label>Subject</label><input name="subject" required></div>
+<div><label>Department</label><input name="department"></div>
+<div><label>Semester</label><input name="semester"></div>
+<div><label>Date</label><input type="date" name="exam_date" required></div>
+<div><label>Students</label><input type="number" min="0" name="student_count" value="0"></div>
+<div><label>Start Time</label><input type="time" name="start_time" required></div>
+<div><label>End Time</label><input type="time" name="end_time" required></div>
+<button class="btn primary">Add Examination</button>
+</form>
+<table><tr><th>Exam</th><th>Subject</th><th>Date</th><th>Time</th><th>Students</th><th>Action</th></tr>
+{% for e in exams %}<tr><td>{{ e['name'] }}</td><td>{{ e['subject'] }}</td><td>{{ e['exam_date'] }}</td><td>{{ e['start_time'] }} – {{ e['end_time'] }}</td><td>{{ e['student_count'] }}</td><td><form method="post" action="{{ url_for('delete_exam', eid=e['id']) }}" onsubmit="return confirm('Delete this examination and its duties?')"><button class="btn danger small">Delete</button></form></td></tr>{% endfor %}
+</table>
+{% endblock %}

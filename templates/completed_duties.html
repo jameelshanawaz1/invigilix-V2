@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Completed Duties{% endblock %}
+{% block content %}
+<h1>Completed Duty History</h1>
+<p class="muted">Completed duties are automatically excluded from active lists after the scheduled end time.</p>
+{% if duties %}<table><tr><th>Exam</th><th>Faculty</th><th>Hall</th><th>Date</th><th>Time</th><th>Status</th></tr>
+{% for d in duties %}<tr><td>{{ d['exam_name'] }}<br><small>{{ d['subject'] }}</small></td><td>{{ d['faculty_name'] }}</td><td>{{ d['hall_name'] }}</td><td>{{ d['exam_date'] }}</td><td>{{ d['start_time'] }} – {{ d['end_time'] }}</td><td><span class="badge done">COMPLETED</span></td></tr>{% endfor %}
+</table>{% else %}<div class="empty">No completed duties yet.</div>{% endif %}
+{% endblock %}

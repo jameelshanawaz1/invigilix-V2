@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Conflict Management{% endblock %}
+{% block content %}
+<h1>Conflict Management</h1>
+{% if conflicts %}
+<table><tr><th>Conflict</th><th>Duty A</th><th>Duty B</th></tr>
+{% for kind,a,b in conflicts %}<tr><td><span class="badge danger-badge">{{ kind }}</span></td><td>{{ a['faculty_name'] }} / {{ a['hall_name'] }}<br>{{ a['exam_name'] }} – {{ a['exam_date'] }} {{ a['start_time'] }}–{{ a['end_time'] }}</td><td>{{ b['faculty_name'] }} / {{ b['hall_name'] }}<br>{{ b['exam_name'] }} – {{ b['exam_date'] }} {{ b['start_time'] }}–{{ b['end_time'] }}</td></tr>{% endfor %}
+</table>
+{% else %}<div class="empty success-box">No current faculty or hall double-booking conflicts detected.</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Faculty Profile{% endblock %}
+{% block content %}
+<h1>My Profile</h1>
+<form class="form-card" method="post">
+<label>Name</label><input name="name" value="{{ faculty['name'] }}" required>
+<label>Department</label><input name="department" value="{{ faculty['department'] }}" required>
+<label>Email</label><input name="email" value="{{ faculty['email'] or '' }}">
+<label>Phone</label><input name="phone" value="{{ faculty['phone'] or '' }}">
+<button class="btn primary">Save Changes</button>
+</form>
+{% endblock %}

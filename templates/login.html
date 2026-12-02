@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="auth-card">
+<h1>Portal Login</h1>
+<p class="muted">Use your administrator or faculty credentials.</p>
+<form method="post">
+<label>Username</label><input name="username" required autofocus>
+<label>Password</label><input name="password" type="password" required>
+<button class="btn primary full">Login</button>
+</form>
+<div class="demo-box">
+<strong>Demo accounts</strong>
+<div>Admin: <code>admin</code> / <code>admin123</code></div>
+<div>Faculty: <code>bhavitha01</code> / <code>Bhavi123</code></div>
+</div>
+</div>
+{% endblock %}

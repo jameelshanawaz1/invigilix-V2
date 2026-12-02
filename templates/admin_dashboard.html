@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<p class="muted">Manage the examination allocation system.</p>
+<div class="stats">
+  <div class="stat"><b>{{ faculty_count }}</b><span>Faculty</span></div>
+  <div class="stat"><b>{{ exam_count }}</b><span>Examinations</span></div>
+  <div class="stat"><b>{{ hall_count }}</b><span>Halls</span></div>
+  <div class="stat"><b>{{ duty_count }}</b><span>Active Duties</span></div>
+  <div class="stat"><b>{{ completed_count }}</b><span>Completed</span></div>
+</div>
+<div class="grid two">
+  <a class="feature" href="{{ url_for('duty_allocation') }}"><b>Duty Allocation</b><span>Create, edit or delete scheduled duties.</span></a>
+  <a class="feature" href="{{ url_for('admin_availability') }}"><b>Faculty Without Duty</b><span>Find available faculty for any examination and download PDF.</span></a>
+  <a class="feature" href="{{ url_for('completed_duties_page') }}"><b>Completed Duties</b><span>Review finished examination duties.</span></a>
+  <a class="feature" href="{{ url_for('conflicts') }}"><b>Conflict Management</b><span>Review overlapping faculty and hall allocations.</span></a>
+</div>
+{% endblock %}

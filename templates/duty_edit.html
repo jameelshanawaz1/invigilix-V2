@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Edit Duty{% endblock %}
+{% block content %}
+<h1>Edit Scheduled Duty</h1>
+<p class="muted">The same conflict checks are applied when you save the change.</p>
+<form class="form-card grid three" method="post">
+<div><label>Examination</label><select name="exam_id" required>{% for e in exams %}<option value="{{ e['id'] }}" {% if e['id']==duty['exam_id'] %}selected{% endif %}>{{ e['name'] }} – {{ e['subject'] }} – {{ e['exam_date'] }}</option>{% endfor %}</select></div>
+<div><label>Faculty</label><select name="faculty_id" required>{% for f in faculty %}<option value="{{ f['id'] }}" {% if f['id']==duty['faculty_id'] %}selected{% endif %}>{{ f['name'] }} ({{ f['department'] }})</option>{% endfor %}</select></div>
+<div><label>Hall</label><select name="hall_id" required>{% for h in halls %}<option value="{{ h['id'] }}" {% if h['id']==duty['hall_id'] %}selected{% endif %}>{{ h['hall_name'] }} – {{ h['building'] }}</option>{% endfor %}</select></div>
+<button class="btn primary">Save Changes</button>
+<a class="btn secondary" href="{{ url_for('duty_allocation') }}">Cancel</a>
+</form>
+{% endblock %}

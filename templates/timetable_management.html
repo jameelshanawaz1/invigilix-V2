@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Timetable Management{% endblock %}
+{% block content %}
+<h1>Timetable Management</h1>
+<form class="form-card grid three" method="post">
+<div><label>Faculty</label><select name="faculty_id" required>{% for f in faculty %}<option value="{{ f['id'] }}">{{ f['name'] }}</option>{% endfor %}</select></div>
+<div><label>Subject</label><input name="subject" required></div>
+<div><label>Semester</label><input name="semester"></div>
+<div><label>Day</label><select name="day">{% for d in days %}<option>{{ d }}</option>{% endfor %}</select></div>
+<div><label>Start</label><input type="time" name="start_time" required></div>
+<div><label>End</label><input type="time" name="end_time" required></div>
+<button class="btn primary">Add Timetable Entry</button>
+</form>
+<table><tr><th>Faculty</th><th>Day</th><th>Subject</th><th>Semester</th><th>Time</th><th>Action</th></tr>
+{% for r in rows %}<tr><td>{{ r['faculty_name'] }}</td><td>{{ r['day'] }}</td><td>{{ r['subject'] }}</td><td>{{ r['semester'] }}</td><td>{{ r['start_time'] }} – {{ r['end_time'] }}</td><td><form method="post" action="{{ url_for('delete_timetable', tid=r['id']) }}"><button class="btn danger small">Delete</button></form></td></tr>{% endfor %}
+</table>
+{% endblock %}

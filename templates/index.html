@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}INVIGILIX{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <span class="eyebrow">EXAMINATION MANAGEMENT</span>
+    <h1>Centralized Faculty Allocation System</h1>
+    <p>Manage examinations, halls, faculty duties, conflicts and faculty availability from one place.</p>
+    <a class="btn primary" href="{{ url_for('login') }}">Open Portal</a>
+  </div>
+  <div class="hero-card">
+    <div>✓ Duty conflict detection</div>
+    <div>✓ Edit & delete scheduled duties</div>
+    <div>✓ Automatic completed-duty handling</div>
+    <div>✓ Faculty no-duty PDF reports</div>
+  </div>
+</section>
+{% endblock %}

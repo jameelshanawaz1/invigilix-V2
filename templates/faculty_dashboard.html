@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Faculty Dashboard{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Welcome, {{ faculty['name'] }}</h1><p class="muted">{{ faculty['department'] }} • {{ faculty['username'] }}</p></div>
+<a class="btn secondary" href="{{ url_for('faculty_no_duty') }}">Find No-Duty Faculty</a></div>
+<h2>Upcoming Duties</h2>
+{% if duties %}
+<table><tr><th>Exam</th><th>Subject</th><th>Date</th><th>Time</th><th>Hall</th><th>Building</th></tr>
+{% for d in duties %}
+<tr><td>{{ d['exam_name'] }}</td><td>{{ d['subject'] }}</td><td>{{ d['exam_date'] }}</td><td>{{ d['start_time'] }} – {{ d['end_time'] }}</td><td>{{ d['hall_name'] }}</td><td>{{ d['building'] }}</td></tr>
+{% endfor %}</table>
+{% else %}<div class="empty">No upcoming duties.</div>{% endif %}
+<h2>Notifications</h2>
+{% for n in notifications %}<div class="notice">{{ n['message'] }}<small>{{ n['created_at'] }}</small></div>{% else %}<div class="empty">No notifications.</div>{% endfor %}
+{% endblock %}
